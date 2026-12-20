@@ -1,0 +1,66 @@
+[
+  {
+    "kode": "I1",
+    "status": "counted",
+    "capaian": 96.47058823529412,
+    "sumber": [
+      "D02_pedoman_2026.md",
+      "D03_definisi.md"
+    ],
+    "nilai_mentah": 82.0,
+    "target": 85.0,
+    "satuan": "persen",
+    "catatan": "target 85% dari D02 (D01 dicabut)"
+  },
+  {
+    "kode": "I2",
+    "status": "counted",
+    "capaian": 128.88888888888889,
+    "sumber": [
+      "D02_pedoman_2026.md",
+      "D03_definisi.md"
+    ],
+    "nilai_mentah": 38.666666666666664,
+    "target": 30.0,
+    "satuan": "persen",
+    "catatan": "target 30% dari D03"
+  },
+  {
+    "kode": "I3",
+    "status": "no_equation",
+    "capaian": null,
+    "sumber": [
+      "D03_definisi.md"
+    ],
+    "nilai_mentah": 1.3,
+    "target": 1.0,
+    "satuan": "per_1000",
+    "catatan": "target maksimal 1 per 1000 dari D03; rumus capaian belum disahkan"
+  },
+  {
+    "kode": "I4",
+    "status": "no_data",
+    "capaian": null,
+    "sumber": [
+      "D02_pedoman_2026.md",
+      "D03_definisi.md"
+    ],
+    "nilai_mentah": null,
+    "target": 85.0,
+    "satuan": "persen",
+    "catatan": "target 85% dari D03"
+  },
+  {
+    "kode": "I5",
+    "status": "not_valid",
+    "capaian": null,
+    "sumber": [
+      "D02_pedoman_2026.md",
+      "D03_definisi.md"
+    ],
+    "nilai_mentah": null,
+    "target": 30.0,
+    "satuan": "persen",
+    "catatan": "target 30% dari D03"
+  }
+]

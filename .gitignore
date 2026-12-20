@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# Cache & coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# IDE & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs & runtime lokal
+logs/
+*.log
+
+# Session chat lokal (jangan di-push)
+sessions/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data
+data/bank_*/
+data/private-ai-server/Soal_*
+
