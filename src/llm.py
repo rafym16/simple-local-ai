@@ -14,7 +14,7 @@ load_dotenv()
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434").rstrip("/")
 DEFAULT_MODEL = os.getenv("OLLAMA_MODEL", "qwen3.5:2b")
 DEFAULT_TIMEOUT = float(os.getenv("OLLAMA_TIMEOUT", "120"))
-DEFAULT_TEMPERATURE = 0.2
+DEFAULT_TEMPERATURE = 0.0
 
 
 class LLMError(RuntimeError):

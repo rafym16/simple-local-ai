@@ -60,7 +60,7 @@ class ChatMessage(BaseModel):
 class ChatRequest(BaseModel):
     messages: list[ChatMessage] = Field(min_length=1)
     model: str | None = None
-    temperature: float = 0.2
+    temperature: float = llm.DEFAULT_TEMPERATURE
 
 
 class AskRequest(BaseModel):

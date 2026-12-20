@@ -3,15 +3,15 @@
     "no": 1,
     "pertanyaan": "Berapa target layanan air minum perpipaan yang berlaku?",
     "status_http": 200,
-    "total_ms": 22415.0,
+    "total_ms": 20464.1,
     "hasil": {
-      "jawaban": "Target layanan air minum perpipaan yang berlaku adalah minimal 85% penduduk [D02_pedoman_2026.md].",
+      "jawaban": "Target layanan air minum perpipaan minimal 85% penduduk [D02_pedoman_2026.md].",
       "sumber": [
         "D02_pedoman_2026.md",
         "D03_definisi.md"
       ],
       "model": "qwen3.5:2b",
-      "latency_ms": 22402.67,
+      "latency_ms": 20460.43,
       "konteks": [
         {
           "sumber": "D02_pedoman_2026.md",
@@ -30,14 +30,14 @@
     "no": 2,
     "pertanyaan": "Apakah D01 masih berlaku?",
     "status_http": 200,
-    "total_ms": 16887.5,
+    "total_ms": 5754.6,
     "hasil": {
-      "jawaban": "Berdasarkan dokumen yang tersedia, **D01 tidak lagi berlaku**. Dokumen [D02_pedoman_2026.md] menyatakan bahwa pedoman ini \"mencabut D01\" dan memiliki status \"berlaku 1 Januari 2026\".",
+      "jawaban": "Tidak, D01 tidak lagi berlaku karena telah dicabut oleh D02 [D02_pedoman_2026.md].",
       "sumber": [
         "D02_pedoman_2026.md"
       ],
       "model": "qwen3.5:2b",
-      "latency_ms": 16867.21,
+      "latency_ms": 5751.85,
       "konteks": [
         {
           "sumber": "D02_pedoman_2026.md",
@@ -51,15 +51,15 @@
     "no": 3,
     "pertanyaan": "Apa rumus capaian untuk indikator I1?",
     "status_http": 200,
-    "total_ms": 5918.9,
+    "total_ms": 7123.9,
     "hasil": {
-      "jawaban": "Berdasarkan dokumen [D03_definisi.md], rumus capaian untuk indikator I1 (Air minum perpipaan) adalah **Penduduk terlayani / total penduduk**. Target minimal 85% penduduk.",
+      "jawaban": "Capaian = nilai dasar / target x 100% [D02_pedoman_2026.md].",
       "sumber": [
         "D03_definisi.md",
         "D02_pedoman_2026.md"
       ],
       "model": "qwen3.5:2b",
-      "latency_ms": 5906.67,
+      "latency_ms": 7121.62,
       "konteks": [
         {
           "sumber": "D03_definisi.md",
@@ -78,14 +78,14 @@
     "no": 4,
     "pertanyaan": "Bagaimana aturan data kosong?",
     "status_http": 200,
-    "total_ms": 13897.0,
+    "total_ms": 5189.0,
     "hasil": {
-      "jawaban": "Menurut [D02_pedoman_2026.md], jika data kosong, laporan harus dinyatakan sebagai \"belum ada data\", bukan dengan nilai nol.",
+      "jawaban": "Data kosong dilaporkan sebagai \"belum ada data\" [D02_pedoman_2026.md].",
       "sumber": [
         "D02_pedoman_2026.md"
       ],
       "model": "qwen3.5:2b",
-      "latency_ms": 13890.56,
+      "latency_ms": 5186.91,
       "konteks": [
         {
           "sumber": "D02_pedoman_2026.md",
@@ -99,14 +99,14 @@
     "no": 5,
     "pertanyaan": "Apa arti pembagi nol?",
     "status_http": 200,
-    "total_ms": 13566.7,
+    "total_ms": 6511.7,
     "hasil": {
-      "jawaban": "Berdasarkan dokumen [D02_pedoman_2026.md], pembagi nol berarti **tidak valid**.",
+      "jawaban": "Berdasarkan dokumen D02_pedoman_2026.md, pembagi nol berarti tidak valid [D02_pedoman_2026.md].",
       "sumber": [
         "D02_pedoman_2026.md"
       ],
       "model": "qwen3.5:2b",
-      "latency_ms": 13555.02,
+      "latency_ms": 6509.18,
       "konteks": [
         {
           "sumber": "D02_pedoman_2026.md",
@@ -120,15 +120,15 @@
     "no": 6,
     "pertanyaan": "Berapa target I3?",
     "status_http": 200,
-    "total_ms": 18422.7,
+    "total_ms": 7514.2,
     "hasil": {
-      "jawaban": "Target untuk indikator I3 adalah maksimal 1 per 1.000 penduduk, sebagaimana tercantum dalam KUTIPAN [D03_definisi.md].",
+      "jawaban": "Target I3 maksimal 1 per 1.000 penduduk [D03_definisi.md].",
       "sumber": [
         "D03_definisi.md",
         "D02_pedoman_2026.md"
       ],
       "model": "qwen3.5:2b",
-      "latency_ms": 18410.96,
+      "latency_ms": 7507.14,
       "konteks": [
         {
           "sumber": "D03_definisi.md",
@@ -147,14 +147,14 @@
     "no": 7,
     "pertanyaan": "Apakah capaian di atas 100% dipotong?",
     "status_http": 200,
-    "total_ms": 12545.2,
+    "total_ms": 5276.1,
     "hasil": {
-      "jawaban": "Tidak, capaian di atas 100% tidak dipotong; nilai mentah di atas 100% tetap disimpan apa adanya sesuai aturan [D02_pedoman_2026.md].",
+      "jawaban": "Tidak, capaian di atas 100% tidak dipotong [D02_pedoman_2026.md].",
       "sumber": [
         "D02_pedoman_2026.md"
       ],
       "model": "qwen3.5:2b",
-      "latency_ms": 12535.53,
+      "latency_ms": 5273.98,
       "konteks": [
         {
           "sumber": "D02_pedoman_2026.md",
@@ -168,14 +168,14 @@
     "no": 8,
     "pertanyaan": "Apa isi memo D04?",
     "status_http": 200,
-    "total_ms": 8936.4,
+    "total_ms": 4088.5,
     "hasil": {
-      "jawaban": "Isi memo D04 adalah pengumpulan bukti paling lambat akhir triwulan, sumbernya [D04_memo.md].",
+      "jawaban": "Isi memo D04 adalah pengumpulan bukti paling lambat akhir triwulan [D04_memo.md].",
       "sumber": [
         "D04_memo.md"
       ],
       "model": "qwen3.5:2b",
-      "latency_ms": 8928.65,
+      "latency_ms": 4086.48,
       "konteks": [
         {
           "sumber": "D04_memo.md",
@@ -189,14 +189,14 @@
     "no": 9,
     "pertanyaan": "Apa definisi I4?",
     "status_http": 200,
-    "total_ms": 12750.4,
+    "total_ms": 5392.0,
     "hasil": {
-      "jawaban": "Jalan mantap adalah panjang jalan mantap dibagi total panjang jalan [D03_definisi.md].",
+      "jawaban": "Jalan mantap = panjang jalan mantap / total panjang jalan [D03_definisi.md].",
       "sumber": [
         "D03_definisi.md"
       ],
       "model": "qwen3.5:2b",
-      "latency_ms": 12742.26,
+      "latency_ms": 5389.9,
       "konteks": [
         {
           "sumber": "D03_definisi.md",
@@ -210,7 +210,7 @@
     "no": 10,
     "pertanyaan": "Berapa suku bunga kredit?",
     "status_http": 200,
-    "total_ms": 7.1,
+    "total_ms": 1.7,
     "hasil": {
       "jawaban": "Saya tidak tahu berdasarkan dokumen yang tersedia.",
       "sumber": [],
