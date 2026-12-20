@@ -1,18 +1,15 @@
 import math
 
-# DOCS
 D01 = "D01_pedoman_2025.md"
 D02 = "D02_pedoman_2026.md"
 D03 = "D03_definisi.md"
 D04 = "D04_memo.md"
 
-# STATUS
 COUNTING_STATUS = "counted"
 NO_DATA_STATUS = "no_data"
 NOT_VALID_STATUS = "not_valid"
 NO_EQUATION_STATUS = "no_equation"
 
-# CODE
 INDICATOR_CODE = ["I1", "I2", "I3", "I4", "I5"]
 UNIT_BY_CODE = {
     "I1": "persen",
@@ -22,7 +19,6 @@ UNIT_BY_CODE = {
     "I5": "persen",
 }
 
-# TARGET
 TARGET_I1_PERCENT = 85.0
 TARGET_I2_PERCENT = 30.0
 TARGET_I3_PER_1000 = 1.0
@@ -40,7 +36,6 @@ TARGET_MAPPING = {
     "I5": (TARGET_I5_PERCENT, "target 30% dari D03"),
 }
 
-# SOURCE
 SOURCE_BY_CODE = {
     "I1": [D02, D03],
     "I2": [D02, D03],
@@ -49,7 +44,6 @@ SOURCE_BY_CODE = {
     "I5": [D02, D03],
 }
 
-# EQUATION
 APPROVED_EQUATION = {
     "I1": True,
     "I2": True,
@@ -58,10 +52,8 @@ APPROVED_EQUATION = {
     "I5": True,
 }
 
-
 def rules_source(code: str) -> list[str]:
     return list(SOURCE_BY_CODE.get(code, []))
-
 
 def target_from_document(code: str) -> tuple[float | None, list[str], str]:
     result = TARGET_MAPPING.get(code)
@@ -72,7 +64,6 @@ def target_from_document(code: str) -> tuple[float | None, list[str], str]:
     target, note = result
 
     return target, rules_source(code), note
-
 
 def effective_target(
         code: str,
@@ -107,7 +98,6 @@ def effective_target(
 
     return doc_target, docs, f"{note}; target CSV diabaikan karena bertentangan"
 
-
 def initial_status(
         code: str,
         numerator: float | None,
@@ -129,7 +119,6 @@ def initial_status(
         return NO_EQUATION_STATUS
 
     return None
-
 
 def achievement_count(
         raw_value: float | None,

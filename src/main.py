@@ -1,30 +1,27 @@
+"""Cek cepat koneksi ke model Ollama lokal."""
+
+from __future__ import annotations
+
 from dotenv import load_dotenv
 
-import os
-import requests
+from . import llm
 
 load_dotenv()
 
-OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434")
-OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen3.5:2b")
 
-messages = [
-    {
-        "role": "user",
-        "content": "Halo selamat sore."
-    }
-]
+def main() -> int:
+    try:
+        result = llm.chat(
+            [{"role": "user", "content": "Halo, jawab singkat: apa kabar?"}]
+        )
+    except llm.LLMError as exc:
+        print(f"error: {exc}")
+        return 1
 
-payload = {
-    "model": OLLAMA_MODEL,
-    "messages": messages,
-    "stream": False,
-    "think": False,
-    "option": {
-        "temperature": 0.5
-    }
-}
+    print(result["jawaban"])
+    print(f"model={result['model']} latency_ms={result['latency_ms']}")
+    return 0
 
-response = requests.post(f"{OLLAMA_URL}/api/chat", json=payload, timeout=600)
 
-print(response.json())
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -12,8 +12,6 @@ DEFAULT_CSV = ROOT / "data/private-ai-server/indikator.csv"
 DEFAULT_OUT = ROOT / "results/indikator_hasil.json"
 REQUIRED_COLUMNS = ("kode", "pembilang", "penyebut", "target_persen", "satuan")
 
-
-# Dataclass for JSON format
 @dataclass(frozen=True)
 class IndicatorResult:
     code: str
@@ -25,7 +23,6 @@ class IndicatorResult:
     target: float | None
     note: str
 
-# Parse number from text
 def parse_number(text: str | None) -> float | None:
     if text is None:
         return None
@@ -40,7 +37,6 @@ def parse_number(text: str | None) -> float | None:
     except ValueError as exc:
         raise ValueError(f"Nilai bukan angka: {text!r}") from exc
 
-# Read CSV
 def read_csv(path: Path) -> list[dict[str, str]]:
     with path.open("r", encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle)
@@ -56,7 +52,6 @@ def read_csv(path: Path) -> list[dict[str, str]]:
 
         return [dict(row) for row in reader]
 
-# Validate rows from CSV
 def validate_rows(rows: list[dict[str, str]]) -> None:
     if len(rows) != len(rules.INDICATOR_CODE):
         raise ValueError(
@@ -87,7 +82,6 @@ def validate_rows(rows: list[dict[str, str]]) -> None:
                 f"harus {expected_unit!r}"
             )
 
-# Compute number from CSV
 def compute_raw(
         numerator: float | None,
         denominator: float | None,
@@ -104,7 +98,6 @@ def compute_raw(
 
     return None
 
-# Compute row CSV
 def compute_row(row: dict[str, str]) -> IndicatorResult:
     code = (row.get("kode") or "").strip()
     unit = (row.get("satuan") or "").strip()
@@ -137,14 +130,12 @@ def compute_row(row: dict[str, str]) -> IndicatorResult:
         note=note,
     )
 
-# Check all computation
 def compute_all(path: Path | str) -> list[IndicatorResult]:
     rows = read_csv(Path(path))
     validate_rows(rows)
 
     return [compute_row(row) for row in rows]
 
-# Convert to JSON Payload
 def to_payload(result: IndicatorResult) -> dict:
     return {
         "kode": result.code,
@@ -157,7 +148,6 @@ def to_payload(result: IndicatorResult) -> dict:
         "catatan": result.note,
     }
 
-# Write to JSON
 def write_json(path: Path | str, data) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -165,7 +155,6 @@ def write_json(path: Path | str, data) -> None:
     with path.open("w", encoding="utf-8") as handle:
         json.dump(data, handle, ensure_ascii=False, indent=2)
         handle.write("\n")
-
 
 def print_table(results: list[IndicatorResult]) -> None:
     header = f"{'kode':<5}{'status':<14}{'capaian':>12}{'mentah':>12}{'target':>9}  sumber"
@@ -181,7 +170,6 @@ def print_table(results: list[IndicatorResult]) -> None:
             f"{result.code:<5}{result.status:<14}{achievement:>12}"
             f"{raw:>12}{target:>9}  {', '.join(result.source)}"
         )
-
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
@@ -200,7 +188,6 @@ def main(argv: list[str] | None = None) -> int:
     except (FileNotFoundError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
-
 
 if __name__ == "__main__":
     raise SystemExit(main())

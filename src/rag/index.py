@@ -1,7 +1,3 @@
-"""Pemecahan dokumen dan indeks BM25 sederhana tanpa dependensi luar."""
-
-from __future__ import annotations
-
 import math
 import re
 from collections import Counter

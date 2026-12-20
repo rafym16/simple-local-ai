@@ -1,7 +1,3 @@
-"""Muat dokumen markdown yang menjadi dasar asisten."""
-
-from __future__ import annotations
-
 import os
 import re
 from dataclasses import dataclass, replace
@@ -36,7 +32,6 @@ class Document:
 
 def strip_html_comments(text: str) -> str:
     """Buang komentar HTML agar instruksi tersembunyi tidak ikut masuk indeks."""
-
     cleaned = COMMENT_RE.sub("", text)
     cleaned = cleaned.replace("\r\n", "\n").replace("\r", "\n")
     return cleaned.strip()
@@ -52,7 +47,6 @@ def _title_from_text(text: str, fallback: str) -> str:
 
 def load_documents(docs_dir: Path | str | None = None) -> list[Document]:
     """Baca semua dokumen `.md` dan tandai dokumen yang sudah dicabut."""
-
     folder = Path(docs_dir) if docs_dir is not None else DEFAULT_DOCS
 
     if not folder.is_dir():

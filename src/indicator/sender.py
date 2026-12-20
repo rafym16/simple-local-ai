@@ -21,7 +21,6 @@ STATUS_SUCCESS = {200, 201}
 STATUS_RETRY = {429, 500, 502, 503, 504}
 STATUS_FATAL = {400, 422}
 
-
 @dataclass(frozen=True)
 class SendResult:
     code: str
@@ -32,15 +31,12 @@ class SendResult:
     error: str | None
     log: list[dict]
 
-
 def build_key(code: str, version: str = "v1") -> str:
     return f"indikator-{version}-{code}"
-
 
 def _backoff(attempt: int) -> float:
     delay = min(MAX_BACKOFF, INITIAL_BACKOFF * (2 ** (attempt - 1)))
     return delay + random.uniform(0, 0.25)
-
 
 def _error_message(response) -> str | None:
     try:
@@ -55,7 +51,6 @@ def _error_message(response) -> str | None:
         return json.dumps(body, ensure_ascii=False)
 
     return str(body)
-
 
 def send_one(
         payload: dict,
@@ -119,7 +114,6 @@ def send_one(
             }
         )
 
-        # Untuk http code sukses
         if status in STATUS_SUCCESS:
             return SendResult(
                 code=code,
@@ -131,7 +125,6 @@ def send_one(
                 log=log,
             )
 
-        # Untuk http code gagal
         if status in STATUS_FATAL:
             return SendResult(
                 code=code,
@@ -143,7 +136,6 @@ def send_one(
                 log=log,
             )
 
-        # Untuk http code yang perlu retry
         if status in STATUS_RETRY or status >= 500:
             if attempt == max_attempts:
                 return SendResult(
@@ -159,7 +151,6 @@ def send_one(
             sleep(_backoff(attempt))
             continue
 
-        # Untuk http code 4xx lain yang tidak retry: misalnya 404
         return SendResult(
             code=code,
             key=key,
@@ -170,7 +161,6 @@ def send_one(
             log=log,
         )
 
-    # Untuk attempt yang sudah mencapai maksimal
     return SendResult(
         code=code,
         key=key,
@@ -180,7 +170,6 @@ def send_one(
         error="batas percobaan habis",
         log=log,
     )
-
 
 def send_all(
         payloads: list[dict],
@@ -210,7 +199,6 @@ def send_all(
         )
 
     return results
-
 
 def run(
         csv_path: Path | str,
@@ -257,7 +245,6 @@ def run(
 
     return sends, report
 
-
 def format_summary(
         sends: list[SendResult],
         report: verify.VerificationReport,
@@ -276,7 +263,6 @@ def format_summary(
     lines.append("")
     lines.append(verify.format_report(report))
     return "\n".join(lines)
-
 
 def write_report(
         path: Path | str,
@@ -298,7 +284,6 @@ def write_report(
     with path.open("w", encoding="utf-8") as handle:
         json.dump(data, handle, ensure_ascii=False, indent=2)
         handle.write("\n")
-
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
@@ -338,7 +323,6 @@ def main(argv: list[str] | None = None) -> int:
     ) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
-
 
 if __name__ == "__main__":
     raise SystemExit(main())
