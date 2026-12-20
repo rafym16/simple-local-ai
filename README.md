@@ -8,8 +8,111 @@ lalu dikirim secara idempoten ke API tiruan.
 ## Prasyarat
 
 - Python 3.12 (virtualenv di `.venv`)
-- Ollama lokal dengan model `qwen3.5:2b` (`ollama pull qwen3.5:2b`)
+- Ollama lokal dengan model `qwen3.5:2b` (lihat panduan di bawah)
 - Tidak ada akses ke layanan AI luar; semua inferensi berjalan di komputer ini
+
+## Install dan penggunaan Ollama
+
+Ollama dipakai untuk menjalankan model `qwen3.5:2b` secara lokal. Internet hanya
+dibutuhkan saat instalasi dan mengunduh model; setelah itu server bisa berjalan
+offline.
+
+### 1. Install Ollama (Linux)
+
+```bash
+curl -fsSL https://ollama.com/install.sh | sh
+```
+
+Alternatif: unduh installer dari <https://ollama.com/download> (tersedia untuk
+Linux, macOS, dan Windows).
+
+### 2. Jalankan layanan Ollama
+
+Biasanya installer sudah memasang service systemd. Cek statusnya:
+
+```bash
+systemctl status ollama
+```
+
+Bila ingin menjalankan manual, pastikan hanya mendengarkan di localhost:
+
+```bash
+OLLAMA_HOST=127.0.0.1:11434 ollama serve
+```
+
+Jika memakai systemd dan ingin memastikan bind ke localhost, tambahkan override:
+
+```bash
+sudo systemctl edit ollama
+```
+
+Isi:
+
+```ini
+[Service]
+Environment="OLLAMA_HOST=127.0.0.1:11434"
+```
+
+Lalu jalankan ulang:
+
+```bash
+sudo systemctl restart ollama
+```
+
+Cek layanan aktif:
+
+```bash
+curl http://127.0.0.1:11434/api/tags
+```
+
+### 3. Unduh model
+
+```bash
+ollama pull qwen3.5:2b
+ollama list
+```
+
+Model akan tersimpan di cache lokal (`~/.ollama/models`). Setelah ini tidak
+diperlukan koneksi internet untuk inferensi.
+
+### 4. Coba model langsung
+
+Chat interaktif (keluar dengan `/bye`):
+
+```bash
+ollama run qwen3.5:2b
+```
+
+Atau lewat API lokal:
+
+```bash
+curl http://127.0.0.1:11434/api/chat \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "qwen3.5:2b",
+    "messages": [{"role": "user", "content": "Halo, jawab singkat."}],
+    "stream": false
+  }'
+```
+
+Atau lewat wrapper project:
+
+```bash
+.venv/bin/python -m src.main
+```
+
+### 5. Hubungkan dengan project
+
+Pastikan `.env` berisi:
+
+```dotenv
+OLLAMA_MODEL=qwen3.5:2b
+OLLAMA_URL=http://localhost:11434
+OLLAMA_TIMEOUT=120
+```
+
+Lalu jalankan server project seperti di bagian berikut. Untuk berhenti memakai
+model, hentikan service Ollama atau tekan `Ctrl+C` bila dijalankan manual.
 
 ## Instalasi
 
